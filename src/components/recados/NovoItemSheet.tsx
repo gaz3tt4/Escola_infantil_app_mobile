@@ -205,7 +205,7 @@ export function NovoItemSheet({ modo, visible, aluno, medicamento, recado, onClo
             editable={!submitting}
           />
           <TextField
-            label="Data da administração"
+            label="Data da medicação"
             value={dataTexto}
             onChangeText={(valor) => setDataTexto(maskDateBR(valor))}
             error={erros.data}

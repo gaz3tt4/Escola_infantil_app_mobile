@@ -30,7 +30,7 @@ export function MedicamentoItem({
     ? `Medicado${medicamento.administrado_em ? ` em ${formatDateTimeBR(medicamento.administrado_em)}` : ''}${
         medicamento.administrado_por ? ` por ${medicamento.administrado_por}` : ''
       }`
-    : 'Aguardando administração';
+    : 'Aguardando medicação';
 
   return (
     <Card style={styles.card}>
