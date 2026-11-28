@@ -155,8 +155,8 @@ export function NovoItemSheet({ modo, visible, aluno, medicamento, recado, onClo
       subtitle={
         edicao
           ? edicao.editavel_ate
-            ? `Você pode alterar até ${formatDateTimeBR(edicao.editavel_ate)}, antes de ser administrado`
-            : 'Só é possível alterar antes de ser administrado'
+            ? `Você pode alterar até ${formatDateTimeBR(edicao.editavel_ate)}, antes de ser medicado`
+            : 'Só é possível alterar antes de ser medicado'
           : recadoEdicao
             ? recadoEdicao.editavel_ate
               ? `Você pode alterar até ${formatDateTimeBR(recadoEdicao.editavel_ate)}`

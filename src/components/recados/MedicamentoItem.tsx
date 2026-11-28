@@ -27,7 +27,7 @@ export function MedicamentoItem({
   // Só o autor, no prazo e antes de administrado; fora disso as ações somem.
   const editavel = medicamentoEditavel(medicamento);
   const status = medicamento.administrado
-    ? `Administrado${medicamento.administrado_em ? ` em ${formatDateTimeBR(medicamento.administrado_em)}` : ''}${
+    ? `Medicado${medicamento.administrado_em ? ` em ${formatDateTimeBR(medicamento.administrado_em)}` : ''}${
         medicamento.administrado_por ? ` por ${medicamento.administrado_por}` : ''
       }`
     : 'Aguardando administração';
@@ -40,7 +40,7 @@ export function MedicamentoItem({
           <Text style={styles.title}>{medicamento.nome}</Text>
         </View>
         <Pill
-          label={medicamento.administrado ? 'Administrado' : 'Aguardando'}
+          label={medicamento.administrado ? 'Medicado' : 'Aguardando'}
           bg={medicamento.administrado ? colors.brandSoft : colors.sunnySoft}
           fg={medicamento.administrado ? colors.brandDark : colors.warning}
         />
