@@ -71,7 +71,8 @@ function messageForStatus(status: number, body: LaravelErrorBody | null, fieldEr
       return first ?? backendMessage ?? 'Verifique os dados informados.';
     }
     case 429:
-      return 'Muitas tentativas seguidas. Aguarde um minuto e tente novamente.';
+      // No login o backend informa o tempo de espera em `errors.email`.
+      return fieldErrors.email ?? 'Muitas tentativas seguidas. Aguarde um minuto e tente novamente.';
     default:
       if (status >= 500) return 'O servidor está com problemas no momento. Tente novamente mais tarde.';
       return backendMessage ?? GENERIC_MESSAGE;
