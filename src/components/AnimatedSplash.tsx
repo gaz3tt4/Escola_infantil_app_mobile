@@ -110,7 +110,9 @@ export function AnimatedSplash({ ready, onFinish, onMascoteLayout }: AnimatedSpl
         {reduzir === null ? null : (
           <MascoteGirando size={LARGURA_MASCOTE} modo="entrada" reduzir={reduzir} onLayout={aoLayout} />
         )}
-        <Animated.Text style={[styles.nome, estiloNome]}>Centopeia</Animated.Text>
+        <Animated.Text style={[styles.nome, estiloNome]} numberOfLines={1} maxFontSizeMultiplier={2}>
+          Centopeia
+        </Animated.Text>
       </View>
     </Animated.View>
   );
@@ -134,6 +136,11 @@ const styles = StyleSheet.create({
   nome: {
     position: 'absolute',
     top: alturaMascote(LARGURA_MASCOTE) + 16,
+    // Largura própria, maior que a do mascote: não depende da medida do texto, que na primeira
+    // abertura é feita com a fonte do sistema (mais estreita) e cortava o nome; cobre fonte ampliada.
+    left: -LARGURA_MASCOTE / 2,
+    right: -LARGURA_MASCOTE / 2,
+    textAlign: 'center',
     fontFamily: font.bold,
     fontSize: 24,
     lineHeight: 32,
