@@ -14,6 +14,7 @@
       }
     },
     "android": {
+      "package": "com.escolacentopeia.app",
       "adaptiveIcon": {
         "backgroundColor": "#22B94F",
         "foregroundImage": "./assets/android-icon-foreground.png",
