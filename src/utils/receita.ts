@@ -4,6 +4,26 @@ import type { ArquivoReceita } from '../services/medicamentos';
 
 const LADO_MAXIMO = 1600;
 const ALVO_BYTES = 2 * 1024 * 1024;
+/** Limite do backend (MedicamentoService::LIMITE_RECEITA_KB = 10240). */
+const LIMITE_BYTES = 10 * 1024 * 1024;
+
+/**
+ * Valida o PDF escolhido (tipo e até 10 MB; o servidor confere de novo, pelo conteúdo) e o descreve
+ * para o multipart. O nome original não é enviado: pode ter o nome da criança. Lança Error com a
+ * mensagem para o responsável.
+ */
+export async function prepararPdf(arquivo: {
+  uri: string;
+  name: string;
+  mimeType?: string;
+  size?: number;
+}): Promise<ArquivoReceita> {
+  const ehPdf = arquivo.mimeType === 'application/pdf' || arquivo.name.toLowerCase().endsWith('.pdf');
+  if (!ehPdf) throw new Error('Escolha um arquivo PDF.');
+  const bytes = arquivo.size ?? (await tamanhoEmBytes(arquivo.uri));
+  if (bytes !== null && bytes > LIMITE_BYTES) throw new Error('O PDF deve ter no máximo 10 MB.');
+  return { uri: arquivo.uri, name: `receita-${Date.now()}.pdf`, type: 'application/pdf' };
+}
 
 async function tamanhoEmBytes(uri: string): Promise<number | null> {
   try {
@@ -16,7 +36,7 @@ async function tamanhoEmBytes(uri: string): Promise<number | null> {
 
 /**
  * Converte a foto da receita (inclusive HEIC do iPhone) em JPEG de até ~2 MB, como combinado
- * com o backend (limite de 10 MB; PDF não é oferecido no app).
+ * com o backend (limite de 10 MB).
  */
 export async function prepararReceita(uri: string, largura: number, altura: number): Promise<ArquivoReceita> {
   const maior = Math.max(largura, altura);

@@ -20,6 +20,7 @@ export { default as CreditCard } from 'lucide-react-native/icons/credit-card';
 export { default as Droplet } from 'lucide-react-native/icons/droplet';
 export { default as Eye } from 'lucide-react-native/icons/eye';
 export { default as EyeOff } from 'lucide-react-native/icons/eye-off';
+export { default as FileText } from 'lucide-react-native/icons/file-text';
 export { default as Inbox } from 'lucide-react-native/icons/inbox';
 export { default as Lock } from 'lucide-react-native/icons/lock';
 export { default as Mail } from 'lucide-react-native/icons/mail';

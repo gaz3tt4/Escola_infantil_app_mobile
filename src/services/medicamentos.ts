@@ -1,7 +1,7 @@
 import { http } from './http';
 import type { DataEnvelope, MessageResponse, Medicamento } from './types';
 
-/** Arquivo da receita já comprimido (JPEG), pronto para o multipart. */
+/** Arquivo da receita (foto já comprimida em JPEG, ou PDF), pronto para o multipart. */
 export interface ArquivoReceita {
   uri: string;
   name: string;

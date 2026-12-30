@@ -115,7 +115,7 @@ export function NovoItemSheet({ modo, visible, aluno, medicamento, recado, onClo
     // Na edição, a data original pode estar no passado (prazo até 07h/12h do dia seguinte).
     else if (data < todayISO() && !(edicao && data === edicao.data_administracao)) novos.data = 'A data não pode estar no passado.';
     // Sem receita não há envio (decisão do cliente); o backend também recusa. Na edição a atual é mantida.
-    if (!edicao && !receita) novos.receita = 'Anexe a foto da receita para enviar.';
+    if (!edicao && !receita) novos.receita = 'Anexe a receita (foto ou PDF) para enviar.';
     setErros(novos);
     setFormError(null);
     if (Object.keys(novos).length > 0 || !data) return;

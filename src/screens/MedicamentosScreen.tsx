@@ -91,7 +91,7 @@ function MedicamentosDoAluno({ aluno }: { aluno: Aluno }) {
       {error ? <ErrorState message={error} onRetry={reload} /> : null}
       {medicamentos ? (
         medicamentos.length === 0 ? (
-          <EmptyState icon={Pill} title="Nenhum medicamento informado" description="Informe aqui os medicamentos que a escola deve dar ao seu filho, com a foto da receita." />
+          <EmptyState icon={Pill} title="Nenhum medicamento informado" description="Informe aqui os medicamentos que a escola deve dar ao seu filho, com a receita (foto ou PDF)." />
         ) : (
           <View style={styles.list}>
             {medicamentos.map((medicamento) => (
