@@ -17,8 +17,7 @@
       "package": "com.escolacentopeia.app",
       "adaptiveIcon": {
         "backgroundColor": "#22B94F",
-        "foregroundImage": "./assets/android-icon-foreground.png",
-        "monochromeImage": "./assets/android-icon-monochrome.png"
+        "foregroundImage": "./assets/android-icon-foreground.png"
       },
       "predictiveBackGestureEnabled": false,
       "blockedPermissions": [
