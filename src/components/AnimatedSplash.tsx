@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { AccessibilityInfo, StyleSheet, View } from 'react-native';
+import { AccessibilityInfo, Platform, StyleSheet, View } from 'react-native';
 import Animated, {
   Easing,
   useAnimatedStyle,
@@ -18,7 +18,9 @@ const COR_FUNDO = lightTokens.primary; // #84cc3a
 const COR_TEXTO = lightTokens.onPrimary; // #1a2e05
 
 // Linha do tempo (ms), contada a partir do mascote aparecer na tela. Ajuste aqui.
-const LARGURA_MASCOTE = 160; // igual a imageWidth da splash nativa (app.json)
+// Igual a imageWidth da splash nativa (app.json). No Android 12+ ela é recortada em círculo de
+// 192 dp, e com 160 as pontas das antenas ficavam de fora.
+const LARGURA_MASCOTE = Platform.OS === 'android' ? 148 : 160;
 const INICIO_NOME = 1000;
 const DURACAO_NOME = 300;
 const SOBE_NOME = 8;

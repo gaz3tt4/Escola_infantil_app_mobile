@@ -55,6 +55,9 @@
           "dark": {
             "image": "./assets/mascote/centopeia-sentada-recorte.png",
             "backgroundColor": "#84cc3a"
+          },
+          "android": {
+            "imageWidth": 148
           }
         }
       ],
