@@ -100,7 +100,7 @@ export function LoginScreen() {
   return (
     <SafeAreaView style={[styles.flex, { backgroundColor: t.surface }]}>
       <StatusBar style={t.dark ? 'light' : 'dark'} />
-      <KeyboardAvoidingView style={styles.flex} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
+      <KeyboardAvoidingView style={styles.flex} behavior="padding">
         {/* Com o teclado fechado tudo cabe e não rola; aberto, pode rolar se faltar espaço. */}
         <ScrollView
           contentContainerStyle={styles.scroll}
