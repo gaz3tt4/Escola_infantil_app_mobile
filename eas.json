@@ -25,10 +25,21 @@
       "env": {
         "EXPO_PUBLIC_API_URL": "https://app.escolacentopeia.com.br/api"
       }
+    },
+    "testflight-homolog": {
+      "extends": "production",
+      "env": {
+        "EXPO_PUBLIC_API_URL": "https://homolog.escolacentopeia.com.br/api"
+      }
     }
   },
   "submit": {
     "production": {
+      "ios": {
+        "ascAppId": "6825604483"
+      }
+    },
+    "testflight-homolog": {
       "ios": {
         "ascAppId": "6825604483"
       }
